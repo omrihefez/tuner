@@ -2,7 +2,7 @@
 id: bt-6036
 title: check-unregistered-live-hosts.sh still skips cname.vercel-dns records after the wildcard was
   deleted; it missed live arch-preview
-status: claimed
+status: done
 priority: p3
 tags:
   - monitoring
@@ -11,9 +11,23 @@ created: 2026-12-01
 filed:
   owner: meni-worker/board-refill-work-discov-2327ac
   at: 2026-11-30T23:09:04Z
-claim:
-  owner: capacity-engine
-  at: 2026-11-30T23:20:07Z
+done:
+  at: 2026-11-30T23:23:44Z
+  by: capacity-engine/worker
+evidence:
+  - type: commit
+    value: 264aa43
+    verified: 2026-11-30T23:23:44Z
+  - type: test
+    cmd: bash scripts/check-unregistered-live-hosts.test.sh
+    exit: 0
+    at: 2026-11-30T23:23:43Z
+    log: evidence/bt-6036-2026-11-30T23-23-43Z-test.txt
+    sha256: e6cfc73a05ee2ff5bc3b7eb23d3f551aaa94c3c82fbf97c73d1c5f893b6eb047
+    bytes: 1678
+  - type: note
+    value: "Test 8 fails against the pre-change script (exit 0, no flag) and passes after. Live zone: no
+      STALE-VERCEL-CNAME, arch-preview no longer resolves (iac-d082 landed), exit 0."
 ---
 
 `scripts/check-unregistered-live-hosts.sh` deliberately ignores any Cloudflare CNAME pointing at a generic `cname.vercel-dns*.com` target (header lines ~29-36, `discover_tunnel_hosts` ~202-239). The stated reason: such a record "is indistinguishable from the wildcard's own target by content alone", and arch-preview's stale record would otherwise read as drift forever.
@@ -28,3 +42,4 @@ DONE WHEN: the test fixture above fails the check, and against the live zone the
 
 ## Log
 - 2026-12-01 claimed by capacity-engine
+- 2026-12-01 done by capacity-engine/worker — commit 264aa43, test `bash scripts/check-unregistered-live-hosts.test.sh` exit 0 (log: evidence/bt-6036-2026-11-30T23-23-43Z-test.txt)
