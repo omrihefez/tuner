@@ -29,14 +29,19 @@
 #   2. Cloudflare CNAME records whose content resolves into a live
 #      `*.cfargotunnel.com` tunnel (discover_tunnel_hosts) -- the
 #      non-Vercel/tunnel-fronted hosts (house, oauth, brain, meniapp-api,
-#      tik-api, tik-api-vps), none of which ever get a Vercel alias. A CNAME
-#      pointed at the generic `cname.vercel-dns*.com` target is NOT treated
-#      as live here -- that is the exact shape of the stale arch-preview
-#      record and is indistinguishable from the wildcard's own target by
-#      content alone, so it is deliberately excluded rather than trusted.
-#      This also means ordinary email-infra CNAMEs (`links` -> Resend) are
-#      correctly ignored: they don't end in .cfargotunnel.com either.
-#
+#      tik-api, tik-api-vps), none of which ever get a Vercel alias. Email-infra
+#      CNAMEs (`links` -> Resend) are correctly ignored: they don't end in
+#      .cfargotunnel.com either.
+#   A CNAME pointed at the generic `cname.vercel-dns*.com` target is NOT
+#   liveness evidence (arch-preview's did not serve anything), but it is not
+#   silently skipped any more either (bt-6036): the `*.omrihefez.com`
+#   wildcard that used to share that target was deleted 2026-11-26 (bt-6531),
+#   so any explicit record still pointing there is a dangling pointer at
+#   Vercel's shared ingress (Vercel is paused, iac-dc38). Each one is
+#   reported as `STALE-VERCEL-CNAME <label>` (discover_stale_vercel_cnames)
+#   and fails the run. The zone apex is exempt: DOMAIN.md §1 documents it as
+#   a deliberate 🟠 404 row.
+
 # DIFFS the union of both against derive_registry_hosts(DOMAIN.md, "all")
 # (🟢 live / 🔵 alias rows) and fails on anything live-but-unregistered.
 # Deliberately does NOT re-implement the "is every registered host watched"
@@ -199,22 +204,58 @@ _fetch_cloudflare_cname_records() {
   printf '%s' "$body"
 }
 
+# _load_cf_body -- fetch the zone's CNAME records ONCE into CF_BODY; both
+# discover_tunnel_hosts and discover_stale_vercel_cnames read it.
+_load_cf_body() {
+  local rc
+  if [ -n "${CF_DNS_RECORDS_CMD:-}" ]; then
+    CF_BODY="$(eval "$CF_DNS_RECORDS_CMD" 2>/dev/null)"
+    rc=$?
+  else
+    CF_BODY="$(_fetch_cloudflare_cname_records)"
+    rc=$?
+  fi
+  if [ "$rc" -ne 0 ] || [ -z "$CF_BODY" ]; then
+    echo "CANNOT RUN: Cloudflare CNAME discovery failed (exit $rc)" >&2
+    return 2
+  fi
+}
+
+# discover_stale_vercel_cnames -- one bare label per line for every explicit
+# CNAME to a generic cname.vercel-dns*.com / *.vercel-dns-NNN.com target.
+# Apex and the wildcard record are skipped (apex is a documented 404 row).
+discover_stale_vercel_cnames() {
+  printf '%s' "$CF_BODY" | python3 -c '
+import json, re, sys
+try:
+    d = json.loads(sys.stdin.read())
+except Exception:
+    sys.exit(3)
+if not d.get("success", False):
+    sys.exit(3)
+suffix = ".omrihefez.com"
+pat = re.compile(r"(^|\.)cname\.vercel-dns(-\d+)?\.com\.?$|\.vercel-dns(-\d+)?\.com\.?$", re.I)
+for r in d.get("result", []):
+    if r.get("type") != "CNAME":
+        continue
+    name = r.get("name", "")
+    if name == "*" + suffix or not name.endswith(suffix):
+        continue
+    if pat.search(r.get("content", "")):
+        print(name[: -len(suffix)])
+'
+  [ $? -eq 0 ] || { echo "CANNOT RUN: Cloudflare DNS records response was unparseable or unsuccessful" >&2; return 2; }
+}
+
 # discover_tunnel_hosts -- prints one bare label per line for every CNAME in
 # the zone whose content is a live `*.cfargotunnel.com` tunnel target. A
 # generic `cname.vercel-dns*.com` target (what a stale, alias-removed record
 # like arch-preview's still carries) is deliberately NOT treated as live --
 # see the file header.
 discover_tunnel_hosts() {
-  local out rc
-  if [ -n "${CF_DNS_RECORDS_CMD:-}" ]; then
-    out="$(eval "$CF_DNS_RECORDS_CMD" 2>/dev/null)"
-    rc=$?
-  else
-    out="$(_fetch_cloudflare_cname_records)"
-    rc=$?
-  fi
-  if [ "$rc" -ne 0 ] || [ -z "$out" ]; then
-    echo "CANNOT RUN: Cloudflare CNAME discovery failed (exit $rc)" >&2
+  local out="$CF_BODY" rc=0
+  if [ -z "$out" ]; then
+    echo "CANNOT RUN: Cloudflare CNAME discovery failed" >&2
     return 2
   fi
   printf '%s' "$out" | python3 -c '
@@ -267,12 +308,19 @@ if [ "$vrc" -ne 0 ]; then
 fi
 mapfile -t VERCEL_LIVE <<<"$vercel_out"
 
+CF_BODY=""
+_load_cf_body || exit 2
+
 tunnel_out="$(discover_tunnel_hosts)"
 trc=$?
 if [ "$trc" -ne 0 ]; then
   exit 2
 fi
 mapfile -t TUNNEL_LIVE <<<"$tunnel_out"
+
+stale_out="$(discover_stale_vercel_cnames)"
+[ $? -eq 0 ] || exit 2
+mapfile -t STALE_VERCEL <<<"$stale_out"
 
 declare -A LIVE_SOURCE=()
 for h in "${VERCEL_LIVE[@]}"; do
@@ -330,5 +378,11 @@ while IFS= read -r h; do
     echo "OK     $h.omrihefez.com -> live via ${LIVE_SOURCE[$h]}, registered"
   fi
 done < <(printf '%s\n' "${!LIVE_SOURCE[@]}" | sort -u)
+
+for h in "${STALE_VERCEL[@]}"; do
+  [ -n "$h" ] || continue
+  echo "STALE-VERCEL-CNAME $h.omrihefez.com -> explicit CNAME to Vercel's generic ingress; wildcard is gone and Vercel is paused, delete the record (or register + re-point it)"
+  FAIL=1
+done
 
 exit "$FAIL"

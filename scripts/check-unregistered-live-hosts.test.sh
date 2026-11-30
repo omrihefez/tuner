@@ -157,5 +157,24 @@ rc=$?
 [ "$rc" -eq 2 ] || fail "expected exit 2 (CANNOT RUN) with an empty registry, got $rc: $out"
 ok "an empty registry fails closed rather than reporting every live host as DRIFT or silently passing"
 
+echo "8. STALE-VERCEL-CNAME: an explicit CNAME to cname.vercel-dns.com fails the check; the apex and wildcard do not"
+CF_STALE="$TMP/cf-stale.json"
+cat >"$CF_STALE" <<'EOF'
+{"success":true,"result":[
+  {"type":"CNAME","name":"house.omrihefez.com","content":"b03113fc-live.cfargotunnel.com"},
+  {"type":"CNAME","name":"arch-preview.omrihefez.com","content":"cname.vercel-dns.com"},
+  {"type":"CNAME","name":"old.omrihefez.com","content":"abc123.vercel-dns-017.com"},
+  {"type":"CNAME","name":"omrihefez.com","content":"cname.vercel-dns.com"},
+  {"type":"CNAME","name":"*.omrihefez.com","content":"cname.vercel-dns-017.com"}
+]}
+EOF
+out="$(VERCEL_FIXTURE_DIR="$VERCEL_FIXTURES" VERCEL_ALIAS_CMD="$VERCEL_STUB" CF_DNS_RECORDS_CMD="cat '$CF_STALE'" DOMAIN_MD="$DOMAIN_MD_FIXTURE" bash "$SCRIPT" 2>&1)"
+rc=$?
+[ "$rc" -eq 1 ] || fail "expected exit 1 on a stale vercel CNAME, got $rc: $out"
+grep -q "^STALE-VERCEL-CNAME arch-preview.omrihefez.com" <<<"$out" || fail "arch-preview not flagged: $out"
+grep -q "^STALE-VERCEL-CNAME old.omrihefez.com" <<<"$out" || fail "vercel-dns-NNN target not flagged: $out"
+[ "$(grep -c '^STALE-VERCEL-CNAME' <<<"$out")" -eq 2 ] || fail "apex or wildcard was flagged: $out"
+ok "stale vercel CNAMEs are flagged; apex and wildcard are exempt"
+
 echo
 echo "All $pass checks passed."
