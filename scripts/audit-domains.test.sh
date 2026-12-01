@@ -971,5 +971,22 @@ out="$(AUDIT_SUBS="zzz-not-retired" CURL_FIXTURE_MAP="$TMP/empty47.tsv" CURL_CMD
 [ "$rc" -ne 0 ] || fail "a non-retired host with no response must still fail, got rc=0: $out"
 ok "retired+NXDOMAIN skips; non-retired no-response host still fails"
 
+echo "48. bt-764b: a registry with ZERO Vercel hosts (all moved to the VPS) still runs the non-Vercel checks; a registry with NO live hosts at all still FATALs"
+F48="$TMP/DOMAIN48.md"; M48="$TMP/responses48.tsv"
+cat >"$F48" <<'EOF'
+| Subdomain | Purpose / app | Repo | Host | DNS | Status | Notes |
+|---|---|---|---|---|---|---|
+| `tik-api` | TIK API | tik | Cloudflare Tunnel | explicit | 🟢 live | non-Vercel |
+EOF
+: >"$M48"; TIK_API_HEALTH_OK >>"$M48"
+out="$(CURL_FIXTURE_MAP="$M48" DOMAIN_MD="$F48" CURL_CMD="$CURL_STUB" bash "$SCRIPT" 2>&1)"; rc=$?
+[ "$rc" -eq 0 ] || fail "zero-Vercel registry must run and pass, got rc=$rc: $out"
+grep -q "^OK     tik-api.omrihefez.com/health" <<<"$out" \
+  || fail "expected the non-Vercel tik-api /health baseline to run with zero Vercel hosts, got: $out"
+printf '| Subdomain | Purpose / app | Repo | Host | DNS | Status | Notes |\n|---|---|---|---|---|---|---|\n' >"$F48"
+out="$(CURL_FIXTURE_MAP="$M48" DOMAIN_MD="$F48" CURL_CMD="$CURL_STUB" bash "$SCRIPT" 2>&1)"; rc=$?
+[ "$rc" -eq 2 ] || fail "a registry with no live hosts must still exit 2, got rc=$rc: $out"
+ok "zero-Vercel registry audits the non-Vercel hosts; fully empty registry still FATALs"
+
 echo
 echo "PASS ($pass assertions)"

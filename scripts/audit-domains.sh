@@ -562,8 +562,12 @@ else
   ' "$DOMAIN_MD")"
 fi
 
-if [ "${#SUBS[@]}" -eq 0 ]; then
-  echo "FATAL: derived zero Vercel-hosted live/alias subdomains — refusing to run an empty audit" >&2
+# bt-764b: zero Vercel hosts is a LEGITIMATE state once every host has moved to
+# the VPS (all registry rows derive non-vercel as of 2026-12-01). Only an audit
+# with nothing to check at all (no Vercel AND no non-Vercel host) is the
+# empty-audit failure this guard exists for.
+if [ "${#SUBS[@]}" -eq 0 ] && [ "${#OTHER_LIVE[@]}" -eq 0 ]; then
+  echo "FATAL: derived zero live/alias subdomains (Vercel or not) — refusing to run an empty audit" >&2
   exit 2
 fi
 
