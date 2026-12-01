@@ -1,7 +1,7 @@
 ---
 id: bt-0f08
 title: "Optional: set poweredByHeader:false in tik-next next.config"
-status: claimed
+status: merged
 priority: p3
 tags:
   - security
@@ -10,9 +10,23 @@ filed:
   owner: capacity-engine
   at: 2026-12-01T12:32:44Z
 reported: 2026-12-01
-claim:
-  owner: capacity-engine
-  at: 2026-12-01T12:33:36Z
+activation: deploy tik-next (docker/cron build from main); then curl -sI
+  https://tik.omrihefez.com/login must lack x-powered-by
+merged:
+  at: 2026-12-01T12:34:45Z
+  by: capacity-engine
+evidence:
+  - type: test
+    cmd: "git -C /home/omri/projects/tik-next grep -n 'poweredByHeader: false' origin/main --
+      next.config.ts"
+    exit: 0
+    at: 2026-12-01T12:34:45Z
+    log: evidence/bt-0f08-2026-12-01T12-34-45Z-test.txt
+    sha256: 1827e942c7cb0e6419e600942b644ca50ea4b59edaa47427734a2eff9d27befd
+    bytes: 157
+  - type: note
+    value: tik-next a93c58f on origin/main (no tik-next alias here, so no --commit). Text-only evidence;
+      typecheck skipped (no node_modules). Not yet deployed.
 ---
 
 Why this is worth doing (from the reporting worker's own FOLLOW-UP line): curl -I https://tik.omrihefez.com/login still returns x-powered-by: Next.js; the old Vercel edge stripped it, Cloudflare doesn't
@@ -28,3 +42,4 @@ DONE WHEN: the finding above is either fixed and verified, or shown not to be re
 
 ## Log
 - 2026-12-01 claimed by capacity-engine
+- 2026-12-01 merged by capacity-engine — test `git -C /home/omri/projects/tik-next grep -n 'poweredByHeader: false' origin/main -- next.config.ts` exit 0 (log: evidence/bt-0f08-2026-12-01T12-34-45Z-test.txt) — activation-gated, needs --live "<cmd>" evidence proving the deployed/running surface picked up the change (activation: deploy tik-next (docker/cron build from main); then curl -sI https://tik.omrihefez.com/login must lack x-powered-by)

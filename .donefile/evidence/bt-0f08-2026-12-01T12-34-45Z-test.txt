@@ -1,0 +1,3 @@
+$ git -C /home/omri/projects/tik-next grep -n 'poweredByHeader: false' origin/main -- next.config.ts
+
+origin/main:next.config.ts:7:  poweredByHeader: false,
