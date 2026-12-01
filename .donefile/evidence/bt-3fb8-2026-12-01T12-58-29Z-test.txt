@@ -1,0 +1,2 @@
+$ H=$(curl -sfI https://tik.omrihefez.com/login) && N=$(printf '%s\n' "$H" | grep -ic '^x-powered-by' || true) && [ "$N" = "0" ] && printf '%s' "$H" | grep -q '^HTTP/.* 200'
+
