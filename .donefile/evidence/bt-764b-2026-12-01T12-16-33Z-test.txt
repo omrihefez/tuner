@@ -1,0 +1,3 @@
+$ cd /home/omri/projects/bass-tuner && git fetch -q origin && git show origin/main:scripts/audit-domains.test.sh > $TMPDIR/t.sh; git grep -q 'zero live/alias subdomains' origin/main -- scripts/audit-domains.sh && bash scripts/audit-domains.test.sh >/dev/null
+
+bash: line 2: /t.sh: Permission denied

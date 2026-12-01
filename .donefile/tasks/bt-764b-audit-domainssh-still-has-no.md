@@ -2,7 +2,7 @@
 id: bt-764b
 title: audit-domains.sh still has no VPS-host branch (header/CSP checks run via the Vercel SUBS loop
   for moved hosts)
-status: claimed
+status: done
 priority: p3
 tags:
   - monitoring
@@ -11,9 +11,27 @@ filed:
   owner: capacity-engine
   at: 2026-12-01T12:11:53Z
 reported: 2026-12-01
-claim:
-  owner: capacity-engine
-  at: 2026-12-01T12:12:48Z
+done:
+  at: 2026-12-01T12:16:56Z
+  by: capacity-engine/worker
+evidence:
+  - type: commit
+    value: 6aeebab969356c1fa25a4a8a30be1960823d68e0
+    verified: 2026-12-01T12:16:56Z
+  - type: test
+    cmd: cd /home/omri/projects/bass-tuner && git fetch -q origin && git show
+      origin/main:scripts/audit-domains.test.sh > $TMPDIR/t.sh; git grep -q 'zero live/alias
+      subdomains' origin/main -- scripts/audit-domains.sh && bash scripts/audit-domains.test.sh
+      >/dev/null
+    exit: 0
+    at: 2026-12-01T12:16:33Z
+    log: evidence/bt-764b-2026-12-01T12-16-33Z-test.txt
+    sha256: 9884f679f8bd6204500e575d759c130b23a5e72afc192c3a07a88ad927e1da62
+    bytes: 299
+  - type: note
+    value: "Premise partly real: non-Vercel branch (OTHER_LIVE loop) already existed, but with all hosts
+      moved, SUBS was empty and the script FATALed rc=2 before running any check. Fixed to FATAL
+      only if both sets are empty; test 48 fails on parent, passes after."
 ---
 
 Named in the finding: audit-domains.sh, header/csp
@@ -32,3 +50,4 @@ DONE WHEN: the finding above is either fixed and verified, or shown not to be re
 
 ## Log
 - 2026-12-01 claimed by capacity-engine
+- 2026-12-01 done by capacity-engine/worker — commit 6aeebab96935, test `cd /home/omri/projects/bass-tuner && git fetch -q origin && git show origin/main:scripts/audit-domains.test.sh > $TMPDIR/t.sh; git grep -q 'zero live/alias subdomains' origin/main -- scripts/audit-domains.sh && bash scripts/audit-domains.test.sh >/dev/null` exit 0 (log: evidence/bt-764b-2026-12-01T12-16-33Z-test.txt)
