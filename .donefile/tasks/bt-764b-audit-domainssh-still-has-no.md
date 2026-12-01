@@ -2,7 +2,7 @@
 id: bt-764b
 title: audit-domains.sh still has no VPS-host branch (header/CSP checks run via the Vercel SUBS loop
   for moved hosts)
-status: open
+status: claimed
 priority: p3
 tags:
   - monitoring
@@ -11,6 +11,9 @@ filed:
   owner: capacity-engine
   at: 2026-12-01T12:11:53Z
 reported: 2026-12-01
+claim:
+  owner: capacity-engine
+  at: 2026-12-01T12:12:48Z
 ---
 
 Named in the finding: audit-domains.sh, header/csp
@@ -26,3 +29,6 @@ Board choice is a GUESS: this follow-up names a file but the engine could not ma
 That task's report closed DONE (commit a808cac).
 
 DONE WHEN: the finding above is either fixed and verified, or shown not to be real — say which in the closing evidence.
+
+## Log
+- 2026-12-01 claimed by capacity-engine
