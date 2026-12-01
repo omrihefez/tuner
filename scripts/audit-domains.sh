@@ -63,6 +63,13 @@
 # addition the same way it's unaffected by every other REQUIRED_HEADERS
 # entry: it never serves a 200 page at its checked path, so the body-shaped
 # baseline (this array) never applies to it.
+# DECISION (bt-e618, 2026-12-01): this baseline checks that required headers
+# are PRESENT; it deliberately has no deny-list. `x-powered-by: Next.js` on
+# tik /login (Cloudflare does not strip it, unlike the old Vercel edge) is NOT
+# flagged: Next.js is fingerprintable anyway via /_next/ paths, so the header
+# adds no real disclosure, and a forbidden-header FAIL would be a new check
+# class for ~zero gain. If it should go, set `poweredByHeader: false` in
+# tik-next's next.config, not a rule here.
 REQUIRED_HEADERS=(x-frame-options x-content-type-options referrer-policy cross-origin-opener-policy cross-origin-resource-policy)
 
 # PERMISSIONS-POLICY (bt-4164): added to the baseline on the same admission
