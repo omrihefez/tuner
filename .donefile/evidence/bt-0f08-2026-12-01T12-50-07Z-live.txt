@@ -1,0 +1,2 @@
+$ h=$(curl -sI https://tik.omrihefez.com/login) && echo "$h" | grep -qi "^HTTP/2 200" && echo "$h" | grep -qi "^x-frame-options: DENY" && N=$(echo "$h" | grep -ci "^x-powered-by"; true) && [ "$N" = "0" ]
+
