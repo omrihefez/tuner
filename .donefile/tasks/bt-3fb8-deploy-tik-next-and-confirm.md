@@ -1,7 +1,7 @@
 ---
 id: bt-3fb8
 title: Deploy tik-next and confirm x-powered-by is gone from /login
-status: open
+status: claimed
 priority: p3
 tags:
   - security
@@ -10,6 +10,9 @@ filed:
   owner: capacity-engine
   at: 2026-12-01T12:38:28Z
 reported: 2026-12-01
+claim:
+  owner: capacity-engine
+  at: 2026-12-01T12:57:47Z
 ---
 
 Why this is worth doing (from the reporting worker's own FOLLOW-UP line): curl -sI https://tik.omrihefez.com/login still returned x-powered-by at 14:34 IST; bt-0f08 is merged, awaiting --live
@@ -22,3 +25,6 @@ See 'reported' in this task's frontmatter for the date this finding was original
 That task's report closed PARTIAL.
 
 DONE WHEN: the finding above is either fixed and verified, or shown not to be real — say which in the closing evidence.
+
+## Log
+- 2026-12-01 claimed by capacity-engine
