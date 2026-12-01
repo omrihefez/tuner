@@ -62,6 +62,13 @@ declare -A EXPECT_PATH=(
   [brain]=/
   [meniapp-api]=/health
   [tik]=/
+  [bass]=/
+  [tuner]=/
+  [compose]=/
+  [meni]=/
+  [meniapp]=/
+  [planner]=/
+  [trips]=/
 )
 declare -A EXPECT_STATUS=(
   [oauth]=200
@@ -71,6 +78,13 @@ declare -A EXPECT_STATUS=(
   [brain]=404
   [meniapp-api]=200
   [tik]=307
+  [bass]=200
+  [tuner]=308
+  [compose]=200
+  [meni]=307
+  [meniapp]=200
+  [planner]=401
+  [trips]=307
 )
 
 if [ -n "${TUNNEL_HOSTS:-}" ]; then

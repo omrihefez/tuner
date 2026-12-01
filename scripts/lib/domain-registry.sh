@@ -68,7 +68,9 @@ derive_registry_hosts() {
         print "derive_registry_hosts: skipping apex-shaped live/alias row (excluded by design): " raw > "/dev/stderr"
         next
       }
-      is_vercel = (host ~ /Vercel/)
+      # bt-85db: a positive VPS/tunnel marker wins over any mention of Vercel;
+      # moved hosts say "this VPS via Cloudflare Tunnel ... moved off Vercel".
+      is_vercel = (host ~ /Vercel/ && host !~ /this VPS|Cloudflare Tunnel/)
       if (mode == "vercel" && !is_vercel) next
       if (mode == "non-vercel" && is_vercel) next
       print raw
