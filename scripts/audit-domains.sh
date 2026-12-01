@@ -199,6 +199,7 @@ check_permissions_policy_staleness() {
 declare -A NONVERCEL_CHECK_PATHS=(
   [house]="/ /login"
   [meniapp-api]="/health"
+  [tik]="/login"
   [tik-api]="/health"
   [tik-api-vps]="/health"
   [oauth]="/health"
@@ -253,7 +254,6 @@ declare -A NONVERCEL_HSTS_ONLY_PATH=(
 declare -A VERCEL_CHECK_PATHS=(
   [meni]="/login"
   [trips]="/login"
-  [tik]="/login"
   [planner]="/"
   # preview.meni pin removed (ar-8083, 2026-11-25): host retired, see
   # VERCEL_RETIRED_SKIP_REASON.
