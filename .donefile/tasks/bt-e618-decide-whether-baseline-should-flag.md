@@ -1,7 +1,7 @@
 ---
 id: bt-e618
 title: "Decide whether baseline should flag x-powered-by: Next.js on tik /login"
-status: open
+status: claimed
 priority: p3
 tags:
   - security
@@ -11,6 +11,9 @@ filed:
   owner: capacity-engine
   at: 2026-12-01T11:33:02Z
 reported: 2026-12-01
+claim:
+  owner: capacity-engine
+  at: 2026-12-01T12:25:02Z
 ---
 
 Named in the finding: next.js
@@ -26,3 +29,6 @@ Board choice is a GUESS: this follow-up names a file but the engine could not ma
 That task's report closed DONE (commit 17fc06b).
 
 DONE WHEN: the finding above is either fixed and verified, or shown not to be real — say which in the closing evidence.
+
+## Log
+- 2026-12-01 claimed by capacity-engine
