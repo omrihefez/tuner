@@ -2,7 +2,7 @@
 id: bt-85db
 title: "derive_registry_hosts classifies 6 VPS-moved hosts as Vercel ('moved off Vercel' matches
   /Vercel/): tunnel-liveness skips bass/compose/meni/meniapp/planner/trips"
-status: open
+status: claimed
 priority: p2
 tags:
   - monitoring
@@ -12,6 +12,9 @@ created: 2026-12-01
 filed:
   owner: meni-worker/board-refill-work-discov-29d664
   at: 2026-12-01T11:13:16Z
+claim:
+  owner: capacity-engine
+  at: 2026-12-01T11:36:20Z
 ---
 
 `derive_registry_hosts` decides Vercel vs non-Vercel with `is_vercel = (host ~ /Vercel/)` on DOMAIN.md's hosting column (`scripts/lib/domain-registry.sh:71`). Six hosts moved to the VPS on 2026-11-24/25, and each new hosting cell says "**this VPS via Cloudflare Tunnel** ... — moved off Vercel ...". The substring "Vercel" in "moved off Vercel" still matches, so bass, compose, meni, meniapp, planner and trips are all derived as VERCEL hosts. Only tik (whose cell never mentions Vercel) came out right.
@@ -31,3 +34,6 @@ DONE WHEN: `derive_registry_hosts ~/meni/DOMAIN.md non-vercel` lists bass, compo
 
 
 cross-board: names a file under 'meni' at /home/omri/meni — ~/meni is undispatched — route it via ~/inbox/meni-board-queue/ instead (see dn-334c).
+
+## Log
+- 2026-12-01 claimed by capacity-engine
