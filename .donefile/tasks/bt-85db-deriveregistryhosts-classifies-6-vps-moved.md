@@ -2,7 +2,7 @@
 id: bt-85db
 title: "derive_registry_hosts classifies 6 VPS-moved hosts as Vercel ('moved off Vercel' matches
   /Vercel/): tunnel-liveness skips bass/compose/meni/meniapp/planner/trips"
-status: claimed
+status: done
 priority: p2
 tags:
   - monitoring
@@ -12,9 +12,27 @@ created: 2026-12-01
 filed:
   owner: meni-worker/board-refill-work-discov-29d664
   at: 2026-12-01T11:13:16Z
-claim:
-  owner: capacity-engine
-  at: 2026-12-01T11:36:20Z
+done:
+  at: 2026-12-01T12:06:20Z
+  by: capacity-engine/worker
+evidence:
+  - type: commit
+    value: a808cac
+    verified: 2026-12-01T12:06:20Z
+  - type: test
+    cmd: bash scripts/lib/domain-registry.test.sh && bash scripts/check-tunnel-liveness.test.sh && bash
+      -c ". scripts/lib/domain-registry.sh; o=\$(derive_registry_hosts \$HOME/meni/DOMAIN.md
+      non-vercel | sort | tr \"\\n\" \" \"); [ \"\$o\" = \"bass brain compose house meni meniapp
+      meniapp-api oauth planner tik tik-api tik-api-vps trips tuner \" ]"
+    exit: 0
+    at: 2026-12-01T12:06:20Z
+    log: evidence/bt-85db-2026-12-01T12-06-20Z-test.txt
+    sha256: 05c316d81d68c8d0495a710059ec617b8fad27afce6add8748a5021c2b0ad182
+    bytes: 1464
+  - type: note
+    value: VPS/Cloudflare Tunnel marker beats 'moved off Vercel'; same change landed in meniapp
+      f84488ac1 and meni-arch a7d1168. 7 moved hosts pinned (tuner alias included, so 14 not 13).
+      New meniapp fixture seen red on old regex.
 ---
 
 `derive_registry_hosts` decides Vercel vs non-Vercel with `is_vercel = (host ~ /Vercel/)` on DOMAIN.md's hosting column (`scripts/lib/domain-registry.sh:71`). Six hosts moved to the VPS on 2026-11-24/25, and each new hosting cell says "**this VPS via Cloudflare Tunnel** ... — moved off Vercel ...". The substring "Vercel" in "moved off Vercel" still matches, so bass, compose, meni, meniapp, planner and trips are all derived as VERCEL hosts. Only tik (whose cell never mentions Vercel) came out right.
@@ -37,3 +55,4 @@ cross-board: names a file under 'meni' at /home/omri/meni — ~/meni is undispat
 
 ## Log
 - 2026-12-01 claimed by capacity-engine
+- 2026-12-01 done by capacity-engine/worker — commit a808cac, test `bash scripts/lib/domain-registry.test.sh && bash scripts/check-tunnel-liveness.test.sh && bash -c ". scripts/lib/domain-registry.sh; o=\$(derive_registry_hosts \$HOME/meni/DOMAIN.md non-vercel | sort | tr \"\\n\" \" \"); [ \"\$o\" = \"bass brain compose house meni meniapp meniapp-api oauth planner tik tik-api tik-api-vps trips tuner \" ]"` exit 0 (log: evidence/bt-85db-2026-12-01T12-06-20Z-test.txt)
