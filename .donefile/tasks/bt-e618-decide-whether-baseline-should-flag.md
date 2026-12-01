@@ -1,7 +1,7 @@
 ---
 id: bt-e618
 title: "Decide whether baseline should flag x-powered-by: Next.js on tik /login"
-status: claimed
+status: done
 priority: p3
 tags:
   - security
@@ -11,9 +11,27 @@ filed:
   owner: capacity-engine
   at: 2026-12-01T11:33:02Z
 reported: 2026-12-01
-claim:
-  owner: capacity-engine
-  at: 2026-12-01T12:25:02Z
+done:
+  at: 2026-12-01T12:28:34Z
+  by: capacity-engine
+  waived: comment-only decision record; nothing to activate
+evidence:
+  - type: commit
+    value: dbce763
+    verified: 2026-12-01T12:28:34Z
+  - type: test
+    cmd: cd /home/omri/projects/bass-tuner && git grep -q 'DECISION (bt-e618' origin/main --
+      scripts/audit-domains.sh && bash scripts/audit-domains.test.sh | tail -1
+    exit: 0
+    at: 2026-12-01T12:28:12Z
+    log: evidence/bt-e618-2026-12-01T12-28-12Z-test.txt
+    sha256: 0090530b7cec5f1a284877c5fb0d263469b345a7e8a68eeacb952db960323ec8
+    bytes: 181
+  - type: note
+    value: "DECISION: do NOT flag x-powered-by. Premise live (curl -I tik.omrihefez.com/login 2026-12-01
+      still returns it; Cloudflare doesn't strip). Baseline is a present-headers model; a deny-list
+      check is a new FAIL class for ~zero gain since Next.js is fingerprintable via /_next/ anyway.
+      Fix if wanted: poweredByHeader:false in tik-next."
 ---
 
 Named in the finding: next.js
@@ -32,3 +50,4 @@ DONE WHEN: the finding above is either fixed and verified, or shown not to be re
 
 ## Log
 - 2026-12-01 claimed by capacity-engine
+- 2026-12-01 done by capacity-engine — commit dbce763, test `cd /home/omri/projects/bass-tuner && git grep -q 'DECISION (bt-e618' origin/main -- scripts/audit-domains.sh && bash scripts/audit-domains.test.sh | tail -1` exit 0 (log: evidence/bt-e618-2026-12-01T12-28-12Z-test.txt) (evidence waived: comment-only decision record; nothing to activate)
