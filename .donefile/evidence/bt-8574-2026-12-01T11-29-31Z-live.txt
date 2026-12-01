@@ -1,0 +1,3 @@
+$ cd /home/omri/projects/bass-tuner && bash scripts/audit-domains.sh 2>&1 | grep -n '^OK     tik.omrihefez.com/login -> 200 (security headers present)'
+
+15:OK     tik.omrihefez.com/login -> 200 (security headers present)

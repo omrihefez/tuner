@@ -1,0 +1,3 @@
+$ cd /home/omri/projects/bass-tuner && bash scripts/audit-domains.test.sh | tail -1
+
+PASS (55 assertions)
