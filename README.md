@@ -47,7 +47,11 @@ npm test        # == node --test test/*.test.js
 
 ## Deploy
 
-The Vercel project is connected to this GitHub repo — pushes to `main` deploy to production automatically. The `vercel.json` config is minimal: just a no-cache rule for the service worker.
+Production is self-hosted on the VPS, not Vercel (since 2026-11-25, iac-dc38). `bass.omrihefez.com` and `tuner.omrihefez.com` are served by the `bass-web.service` systemd unit on `127.0.0.1:8795`, behind the Cloudflare Tunnel `meni-hub`.
+
+- **Deploy:** a cron job runs `deploy/selfhost/deploy-if-changed.sh bass` from the `iac` repo (crontab line tagged `# selfhost-deploy bass`, every 20 min). When `main` has new commits it exports them to a release dir, flips `current`, restarts `bass-web` and checks for a 200, rolling back on failure. Pushing to `main` is enough; there is no build step.
+- **Log:** `~/.local/share/meni-hub/selfhost-deploy/bass.log`
+- **Headers and redirect:** `iac/deploy/selfhost/serve-static.mjs` reads this repo's `vercel.json` at startup and applies its `headers` (the `sw.js` no-cache rule, CSP and the other security headers). The `tuner.*` to `bass.*` 308 redirect is in that same file; it replaces `middleware.js`. So `vercel.json` is still live config, just no longer read by Vercel.
 
 ## License
 
