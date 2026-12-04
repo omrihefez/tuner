@@ -1,0 +1,2 @@
+$ cd /home/omri/projects/bass-tuner && git show origin/main:README.md > /dev/null && git grep -q 'selfhost' origin/main -- README.md && git grep -q 'serve-static.mjs' origin/main -- README.md && git grep -q 'bass.log' origin/main -- README.md
+
