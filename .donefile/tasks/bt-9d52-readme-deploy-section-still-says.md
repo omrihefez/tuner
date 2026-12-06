@@ -33,3 +33,4 @@ README.md line 50 (## Deploy): 'The Vercel project is connected to this GitHub r
 ## Log
 - 2026-12-04 claimed by capacity-engine
 - 2026-12-04 done by capacity-engine/worker — commit 96dbae0fdcd4, test `cd /home/omri/projects/bass-tuner && git show origin/main:README.md > /dev/null && git grep -q 'selfhost' origin/main -- README.md && git grep -q 'serve-static.mjs' origin/main -- README.md && git grep -q 'bass.log' origin/main -- README.md` exit 0 (log: evidence/bt-9d52-2026-12-04T00-26-44Z-test.txt)
+- 2026-12-06 capacity-engine reclaimed worktree /mnt/HC_Volume_106231699/worktrees/bass-tuner-worktrees/bt-9d52-readme-deploy [hotfix/bt-9d52-readme-deploy] (owning session gone) — the branch and its commits are untouched; recreate with `git worktree add /mnt/HC_Volume_106231699/worktrees/bass-tuner-worktrees/bt-9d52-readme-deploy -b hotfix/bt-9d52-readme-deploy` if this is still in progress.
