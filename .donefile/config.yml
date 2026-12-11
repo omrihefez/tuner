@@ -55,8 +55,8 @@ repos:
   # there as th-1ddc. This alias is what lets bt-d638 cite that commit. Same
   # cross-repo-evidence need as the aliases above.
   trips-hub: /home/omri/projects/trips-hub
-# bt-a60b (2026-08-05): bass-tuner is a deployed Vercel PWA (vercel.json,
-# .vercel project link, manifest.json, sw.js) whose CI already reasons about
+# bt-a60b (2026-08-05): bass-tuner is a self-hosted PWA (vercel.json,
+# manifest.json, sw.js) whose CI already reasons about
 # the deploy surface (check-sw-cache-bump.js, test/vercel-headers.test.js) -
 # but activation.tags was empty, so `donefile done` on ANY bt task closed
 # straight to done on a bare commit, same done-is-not-deployed gap meniapp
@@ -86,13 +86,16 @@ repos:
 # the tag in two.
 activation:
   tags: [pwa, ux, correctness, security, deploy, feature, perf, a11y, vercel]
-# Activation command: none to run by hand - this Vercel project IS
-# git-integrated (unlike meni-arch, whose ar-fe07 note documents its project
-# as NOT git-integrated), so a push to origin/main auto-deploys to production
-# within ~1-2 min. Confirm with `vercel ls bass-tuner` (Age column) or
-# `vercel inspect bass.omrihefez.com`. There's no separate preview/promote
-# step like meni-arch's two-step flow: production is what a pushed commit
-# becomes.
+# Activation command: none to run by hand. Prod is self-hosted since
+# iac-dc38 (2026-11-25): bass.omrihefez.com is served by bass-web.service on
+# 127.0.0.1:8795 behind the meni-hub tunnel. A cron on the VPS runs
+# `iac/deploy/selfhost/deploy-if-changed.sh bass` every 20 min; a push to
+# origin/main goes live on the next run (no build step, no promote step).
+# vercel.json is still live config, read by iac/deploy/selfhost/serve-static.mjs.
+# Confirm with the live probe below, or tail
+# ~/.local/share/meni-hub/selfhost-deploy/bass.log, or
+# `systemctl --user status bass-web`. Do not use the Vercel CLI: the Vercel project
+# is paused and shows a stale deployment.
 #
 # Live probe: hit the real served site, never a re-read of the diff or the
 # local repo file (same bar as meniapp's deploy/activation-probes/README.md,
