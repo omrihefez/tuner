@@ -1,0 +1,3 @@
+$ cd /home/omri/projects/bass-tuner && N=$(git grep -cE 'vercel (ls|inspect)|deployed Vercel PWA' origin/main -- .donefile/config.yml | wc -c); [ "$N" = 0 ] && git grep -n 'deploy-if-changed.sh bass' origin/main -- .donefile/config.yml
+
+origin/main:.donefile/config.yml:92:# `iac/deploy/selfhost/deploy-if-changed.sh bass` every 20 min; a push to
