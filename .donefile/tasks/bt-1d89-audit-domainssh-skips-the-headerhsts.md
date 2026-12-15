@@ -58,3 +58,4 @@ DONE WHEN: each of the 7 hosts either has a `NONVERCEL_CHECK_PATHS` entry, so th
 ## Log
 - 2026-12-15 claimed by capacity-engine
 - 2026-12-15 done by capacity-engine — commit 730afbc, test `cd /home/omri/projects/bass-tuner && bash scripts/audit-domains.test.sh` exit 0 (log: evidence/bt-1d89-2026-12-15T13-19-35Z-test.txt), live `cd /home/omri/projects/bass-tuner && N=$(bash scripts/audit-domains.sh 2>&1 | grep -c 'not yet assessed' || true); [ "$N" = 0 ]` exit 0 (log: evidence/bt-1d89-2026-12-15T13-19-35Z-live.txt)
+- 2026-12-15 capacity-engine reclaimed worktree /mnt/HC_Volume_106231699/worktrees/bass-tuner-worktrees/bt-1d89-audit-baseline [hotfix/bt-1d89-audit-baseline] (branch merged to default, owning session gone) — the branch and its commits are untouched; recreate with `git worktree add /mnt/HC_Volume_106231699/worktrees/bass-tuner-worktrees/bt-1d89-audit-baseline -b hotfix/bt-1d89-audit-baseline` if this is still in progress.
