@@ -2,7 +2,7 @@
 id: bt-1d89
 title: audit-domains.sh skips the header/HSTS baseline on 7 of 14 live hosts since the VPS move
   (meniapp, meni, trips, planner, compose, bass, tuner) and still exits 0
-status: open
+status: claimed
 priority: p2
 tags:
   - monitoring
@@ -11,6 +11,9 @@ created: 2026-12-15
 filed:
   owner: meni-worker/board-refill-work-discov-1bfb94
   at: 2026-12-15T12:58:04Z
+claim:
+  owner: capacity-engine
+  at: 2026-12-15T13:05:19Z
 ---
 
 Found by the 2026-12-15 discovery sweep. Read from the live cron log, not inferred.
@@ -32,3 +35,6 @@ Live drift the skip is hiding right now (curl -sI, 2026-12-15 14:55 IST):
 Whether those count as drift is a baseline call. The audit cannot make that call while it skips both hosts.
 
 DONE WHEN: each of the 7 hosts either has a `NONVERCEL_CHECK_PATHS` entry, so the header + HSTS baseline runs per path the way house/oauth/tik already do, or has an explicit, reviewed `NONVERCEL_HEADER_SKIP_REASON` like brain's. No host may stay on the "not yet assessed" default. Evidence that can fail: a test in `scripts/audit-domains.test.sh` that feeds a stubbed meniapp response missing Referrer-Policy and asserts DRIFT + exit 1. It fails on the current parent because meniapp is skipped. Also a grep showing today's live log has zero `not yet assessed` lines.
+
+## Log
+- 2026-12-15 claimed by capacity-engine
