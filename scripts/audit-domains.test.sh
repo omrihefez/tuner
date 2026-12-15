@@ -141,7 +141,7 @@ APEX_UNCLAIMED() { printf 'omrihefez.com\t/\t404\t\tstrict-transport-security: m
 echo "1. a Vercel+live host missing from a hand-copied array (the ma-20c5 gap) is now checked"
 : >"$FIXTURE_MAP"
 printf 'bass.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
-printf 'meniapp.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
 MENIAPP_API_HEALTH_OK >>"$FIXTURE_MAP"
 PLANNER_OK >>"$FIXTURE_MAP"
 APEX_OK >>"$FIXTURE_MAP"
@@ -209,7 +209,7 @@ ok "a 200 response with zero security headers is DRIFT, and this is exactly the 
 echo "8. a report-only CSP still counts as present (the trips.omrihefez.com shape), and a 401/redirect host is exempt from the header baseline entirely"
 : >"$FIXTURE_MAP"
 printf 'bass.omrihefez.com\t/\t200\t\tcontent-security-policy-report-only: default-src '"'"'self'"'"'|x-frame-options: DENY|x-content-type-options: nosniff|referrer-policy: no-referrer|permissions-policy: camera=(), microphone=(self), geolocation=()|cross-origin-opener-policy: same-origin|cross-origin-resource-policy: same-origin|strict-transport-security: max-age=31536000; includeSubDomains\n' >>"$FIXTURE_MAP"
-printf 'meniapp.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
 MENIAPP_API_HEALTH_OK >>"$FIXTURE_MAP"
 PLANNER_OK >>"$FIXTURE_MAP"
 APEX_OK >>"$FIXTURE_MAP"
@@ -739,7 +739,7 @@ ok "check_permissions_policy_staleness() also fires on the check_nonvercel_path 
 echo "31. bt-e47e (FAILING shape, exact live shape measured 2026-10-07): the apex sending only max-age (no includeSubDomains, no preload) is DRIFT on BOTH counts"
 : >"$FIXTURE_MAP"
 printf 'bass.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
-printf 'meniapp.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
 MENIAPP_API_HEALTH_OK >>"$FIXTURE_MAP"
 PLANNER_OK >>"$FIXTURE_MAP"
 printf 'omrihefez.com\t/\t404\t\tstrict-transport-security: max-age=63072000\n' >>"$FIXTURE_MAP"
@@ -754,7 +754,7 @@ ok "the apex is actively probed (it is no longer absent from this audit entirely
 echo "32. bt-e47e (PASSING shape, same probe): the apex flips to OK once it sends includeSubDomains and preload together"
 : >"$FIXTURE_MAP"
 printf 'bass.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
-printf 'meniapp.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
 MENIAPP_API_HEALTH_OK >>"$FIXTURE_MAP"
 PLANNER_OK >>"$FIXTURE_MAP"
 APEX_OK >>"$FIXTURE_MAP"
@@ -785,7 +785,7 @@ ok "AUDIT_SUBS bypasses the apex probe the same way it bypasses the rest of the 
 echo "35. bt-820a (FAILING shape before the fix, exact live shape measured 2026-10-10): apex unclaimed (404 DEPLOYMENT_NOT_FOUND) is a named SKIP, not daily DRIFT"
 : >"$FIXTURE_MAP"
 printf 'bass.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
-printf 'meniapp.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
 MENIAPP_API_HEALTH_OK >>"$FIXTURE_MAP"
 PLANNER_OK >>"$FIXTURE_MAP"
 APEX_UNCLAIMED >>"$FIXTURE_MAP"
@@ -799,7 +799,7 @@ ok "the apex's measured-live 404 DEPLOYMENT_NOT_FOUND shape is a named, dated ex
 echo "36. bt-820a: the exemption does NOT apply once the apex serves a real 200 page — falls through to the ordinary (now-compliant) check"
 : >"$FIXTURE_MAP"
 printf 'bass.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
-printf 'meniapp.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
 MENIAPP_API_HEALTH_OK >>"$FIXTURE_MAP"
 PLANNER_OK >>"$FIXTURE_MAP"
 APEX_OK >>"$FIXTURE_MAP"
@@ -813,7 +813,7 @@ ok "the apex-unclaimed exemption is scoped to the 404 DEPLOYMENT_NOT_FOUND signa
 echo "37. bt-820a: a 404 WITHOUT the DEPLOYMENT_NOT_FOUND signature is real signal, not swallowed by the unclaimed exemption — distinguishes 'unclaimed' from 'misconfigured'"
 : >"$FIXTURE_MAP"
 printf 'bass.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
-printf 'meniapp.omrihefez.com\t/\t200\t\t%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS" >>"$FIXTURE_MAP"
 MENIAPP_API_HEALTH_OK >>"$FIXTURE_MAP"
 PLANNER_OK >>"$FIXTURE_MAP"
 printf 'omrihefez.com\t/\t404\t\tstrict-transport-security: max-age=63072000\n' >>"$FIXTURE_MAP"
@@ -987,6 +987,51 @@ printf '| Subdomain | Purpose / app | Repo | Host | DNS | Status | Notes |\n|---
 out="$(CURL_FIXTURE_MAP="$M48" DOMAIN_MD="$F48" CURL_CMD="$CURL_STUB" bash "$SCRIPT" 2>&1)"; rc=$?
 [ "$rc" -eq 2 ] || fail "a registry with no live hosts must still exit 2, got rc=$rc: $out"
 ok "zero-Vercel registry audits the non-Vercel hosts; fully empty registry still FATALs"
+
+echo "49. bt-1d89: after the VPS move all 7 formerly-Vercel hosts are non-Vercel; none may fall to the 'not yet assessed' skip, and a missing header on meniapp is DRIFT + exit 1"
+F49="$TMP/DOMAIN49.md"; M49="$TMP/responses49.tsv"
+{
+  printf '| Subdomain | Purpose / app | Repo | Host | DNS | Status | Notes |\n|---|---|---|---|---|---|---|\n'
+  for h in meniapp meni trips planner compose bass tuner; do
+    printf '| `%s` | x | r | Hetzner VPS | explicit | 🟢 live | non-Vercel |\n' "$h"
+  done
+} >"$F49"
+good49() {
+  printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS"
+  printf 'meni.omrihefez.com\t/login\t200\t\tcontent-type: text/html|cache-control: no-store|%s\n' "$FULL_HEADERS"
+  printf 'trips.omrihefez.com\t/login\t200\t\tcontent-type: text/html|cache-control: no-store|%s\n' "$FULL_HEADERS"
+  printf 'planner.omrihefez.com\t/\t401\t\tcache-control: no-store|%s\n' "$FULL_HEADERS"
+  printf 'compose.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS"
+  printf 'bass.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$FULL_HEADERS"
+  printf 'tuner.omrihefez.com\t/\t308\thttps://bass.omrihefez.com/\tstrict-transport-security: max-age=31536000; includeSubDomains\n'
+}
+run49() { CURL_FIXTURE_MAP="$M49" DOMAIN_MD="$F49" CURL_CMD="$CURL_STUB" bash "$SCRIPT" 2>&1; }
+good49 >"$M49"
+out="$(run49)"; rc=$?
+[ "$rc" -eq 0 ] || fail "all 7 hosts fully baselined must exit 0, got rc=$rc: $out"
+grep -q "not yet assessed" <<<"$out" && fail "a host is still on the 'not yet assessed' default: $out"
+for h in meniapp bass compose; do
+  grep -q "^OK     $h.omrihefez.com/ -> 200 (security headers present)" <<<"$out" || fail "$h was not baselined: $out"
+done
+grep -q "^OK     meni.omrihefez.com/login -> 200 (security headers present)" <<<"$out" || fail "meni /login not baselined: $out"
+grep -q "^OK     trips.omrihefez.com/login -> 200 (security headers present)" <<<"$out" || fail "trips /login not baselined: $out"
+grep -q "^OK     planner.omrihefez.com/ -> 401" <<<"$out" || fail "planner not baselined: $out"
+grep -q "^OK     tuner.omrihefez.com/ -> 308 (Strict-Transport-Security" <<<"$out" || fail "tuner HSTS not checked: $out"
+ok "all 7 hosts are baselined or reviewed-skipped; zero 'not yet assessed'"
+# FAILING shape: meniapp missing referrer-policy
+good49 | grep -v '^meniapp' >"$M49"
+printf 'meniapp.omrihefez.com\t/\t200\t\tcontent-type: text/html|%s\n' "$(sed 's/|referrer-policy: no-referrer//' <<<"$FULL_HEADERS")" >>"$M49"
+out="$(run49)"; rc=$?
+[ "$rc" -eq 1 ] || fail "meniapp missing referrer-policy must exit 1, got rc=$rc: $out"
+grep -q "^DRIFT  meniapp.omrihefez.com/ -> 200 missing security headers: referrer-policy$" <<<"$out" \
+  || fail "expected meniapp DRIFT on missing referrer-policy, got: $out"
+# tuner losing HSTS is drift too
+good49 | grep -v '^tuner' >"$M49"
+printf 'tuner.omrihefez.com\t/\t308\thttps://bass.omrihefez.com/\t\n' >>"$M49"
+out="$(run49)"; rc=$?
+[ "$rc" -eq 1 ] || fail "tuner without HSTS must exit 1, got rc=$rc: $out"
+grep -q "^DRIFT  tuner.omrihefez.com/ -> 308 missing Strict-Transport-Security$" <<<"$out" || fail "expected tuner HSTS DRIFT, got: $out"
+ok "meniapp missing Referrer-Policy and tuner missing HSTS are DRIFT + exit 1 (both were silent SKIPs before)"
 
 echo
 echo "PASS ($pass assertions)"

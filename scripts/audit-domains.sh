@@ -210,8 +210,22 @@ declare -A NONVERCEL_CHECK_PATHS=(
   [tik-api]="/health"
   [tik-api-vps]="/health"
   [oauth]="/health"
+  # bt-1d89 (2026-12-15): the Nov 24/25 VPS move emptied the Vercel SUBS loop,
+  # which was where these six used to get the baseline; they fell through to
+  # the "not yet assessed" skip and the audit still exited 0. Paths measured
+  # live 2026-12-15 (same pins VERCEL_CHECK_PATHS used to carry):
+  #   meniapp, compose, bass: "/" is a real 200 HTML page.
+  #   meni, trips: "/" 307s to /login, which is a real 200 page.
+  #   planner: "/" is a 401 carrying the full header set.
+  [meniapp]="/"
+  [meni]="/login"
+  [trips]="/login"
+  [planner]="/"
+  [compose]="/"
+  [bass]="/"
 )
 declare -A NONVERCEL_HEADER_SKIP_REASON=(
+  [tuner]="308-redirects every path to bass (DOMAIN.md §2 rule 3 alias, no page of its own); bass is baselined in full under its own name; HSTS IS still checked on tuner's own 308 below; reviewed bt-1d89 2026-12-15"
   [brain]="by-design auth wall answers a bare 404 to every unauthenticated request; correct behaviour, not drift; reviewed bt-0611 2026-10-08 (oauth's identical-looking exemption did NOT hold up under the same review and was removed, so this one being a one-line reason is itself the decision, not an oversight)"
 )
 
@@ -229,6 +243,7 @@ declare -A NONVERCEL_HEADER_SKIP_REASON=(
 # alone.)
 declare -A NONVERCEL_HSTS_ONLY_PATH=(
   [brain]="/"
+  [tuner]="/"
 )
 
 # VERCEL PER-PATH BASELINE (bt-3ba1): same shape and spirit as
